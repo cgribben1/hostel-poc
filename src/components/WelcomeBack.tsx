@@ -8,8 +8,9 @@ export function WelcomeBack() {
     state.actions.filter(pred).length
 
   const emailsDrafted = count((a) => a.spec.category === 'email')
-  const whatsappPrepared = count(
-    (a) => a.spec.category === 'whatsapp' || a.spec.category === 'event',
+  const whatsappPrepared = state.actions.reduce(
+    (sum, a) => sum + (a.spec.drafts?.filter((d) => d.kind === 'whatsapp').length ?? 0),
+    0,
   )
   const maintenance = count((a) => a.spec.category === 'maintenance')
   const roomMoves = count((a) => a.spec.category === 'room')
@@ -18,7 +19,8 @@ export function WelcomeBack() {
 
   const lines = [
     emailsDrafted > 0 && `${emailsDrafted} email repl${emailsDrafted === 1 ? 'y' : 'ies'} drafted`,
-    whatsappPrepared > 0 && `${whatsappPrepared} WhatsApp updates prepared (pub crawl moved indoors 🌧)`,
+    whatsappPrepared > 0 &&
+      `${whatsappPrepared} WhatsApp messages prepared (pub crawl moved indoors 🌧)`,
     roomMoves > 0 && `Room move prepared for tonight's late arrivals`,
     maintenance > 0 && `Maintenance job raised · plumber notified`,
     bookings > 0 && `New Booking.com reservation ingested & allocated`,
