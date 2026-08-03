@@ -62,7 +62,7 @@ export function buildStories(feed: FeedItem[], actions: ActionState[]): StoryNot
       emoji: '🌙',
       headline: 'Anna & Lukas — landing late, ETA 00:45',
       bullets,
-      until: 'until they check out',
+      until: 'when they check out',
     })
   }
 
@@ -79,7 +79,7 @@ export function buildStories(feed: FeedItem[], actions: ActionState[]): StoryNot
             { text: 'Blocked from new arrivals', tone: 'done' },
           ]
         : [{ text: 'Reported by housekeeping — triaging', tone: 'pending' }],
-      until: 'until hot water is restored',
+      until: 'once hot water is restored',
     })
   }
 
@@ -103,7 +103,7 @@ export function buildStories(feed: FeedItem[], actions: ActionState[]): StoryNot
       emoji: '🍻',
       headline: 'Pub crawl — 22:00 tonight',
       bullets,
-      until: 'until the crawl departs',
+      until: 'when the crawl departs',
     })
   }
 
@@ -117,7 +117,7 @@ export function buildStories(feed: FeedItem[], actions: ActionState[]): StoryNot
         { text: 'Booking.com · 2 nights', tone: 'done' },
         { text: 'Bed 4, Room 210 allocated', tone: 'done' },
       ],
-      until: 'until he checks out',
+      until: 'when he checks out',
     })
   }
 
@@ -134,7 +134,7 @@ export function buildStories(feed: FeedItem[], actions: ActionState[]): StoryNot
           : reply === 'rejected'
             ? [{ text: 'Reply rejected — she\'s waiting on an answer', tone: 'warn' }]
             : [{ text: 'Luggage-storage reply drafted', tone: 'pending' }],
-      until: 'until she checks in (15:00)',
+      until: 'once she checks in (15:00)',
     })
   }
 

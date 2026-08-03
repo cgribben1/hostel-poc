@@ -1,18 +1,25 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useDemo } from '../state/engine'
+import { buildStories } from '../data/stories'
 import { ActionCard } from './ActionCard'
 import { AuditTrail } from './AuditTrail'
+import { KeepingTabs } from './KeepingTabs'
 
-type Tab = 'review' | 'all' | 'audit'
+type Tab = 'review' | 'all' | 'tabs' | 'audit'
 
 export function ActionQueue() {
   const { state } = useDemo()
   const [tab, setTab] = useState<Tab>('all')
   const needsReview = state.actions.filter((a) => a.status === 'suggested')
+  const storyCount = useMemo(
+    () => buildStories(state.feed, state.actions).length,
+    [state.feed, state.actions],
+  )
 
   const tabs: { id: Tab; label: string; count?: number }[] = [
     { id: 'all', label: 'All activity', count: state.actions.length },
     { id: 'review', label: 'Needs review', count: needsReview.length },
+    { id: 'tabs', label: '📌 Keeping tabs', count: storyCount },
     { id: 'audit', label: 'Audit trail' },
   ]
 
@@ -45,6 +52,8 @@ export function ActionQueue() {
 
       {tab === 'audit' ? (
         <AuditTrail />
+      ) : tab === 'tabs' ? (
+        <KeepingTabs />
       ) : visible.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-stone-300 p-10 text-center">
           <div className="text-3xl" aria-hidden>
