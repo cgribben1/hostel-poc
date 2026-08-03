@@ -20,8 +20,9 @@ Open the printed URL, press **"A group of backpackers walks in"**, and watch 6 m
 3. **Teammates collaborate** — the 📧 Inbox teammate detects the late arrival, 🛠 House flags the broken room, 🛏 Stay picks Room 118, 🌍 Traveller drafts a warm, human email. The collaboration trace is shown on the room-move card.
 4. **Evidence, not vibes** — every recommendation cites hostel policy (`Late Check-in Policy §2.3` etc.). Click any citation to open the exact retrieved excerpt in a side panel.
 5. **Humans stay in control** — internal actions (maintenance ticket, OTA allocation) auto-execute; anything guest-facing waits for **Approve / Edit / Reject**. Try editing the Spanish WhatsApp reply, or rejecting the breakfast-voucher compensation.
-6. **Welcome back 👋** — when the check-in rush ends, Sarah gets a calm summary of everything that happened while she was with guests.
-7. **Audit trail** — the third tab is an immutable, git-history-style log: what happened, why, which policy supported it, and who signed it off.
+6. **Keeping tabs 📌** — post-it notes in the left column track every *ongoing story* (the late arrivals, the broken hot water, tonight's pub crawl). They update live with what you actually approved or rejected — so staff can approve quickly without losing the thread — and each note stays up until its story ends (check-out, hot water restored, crawl departs).
+7. **Welcome back 👋** — when the check-in rush ends, Sarah gets a calm summary of everything that happened while she was with guests.
+8. **Audit trail** — the third tab is an immutable, git-history-style log: what happened, why, which policy supported it, and who signed it off.
 
 ---
 
