@@ -57,3 +57,40 @@ Open the printed URL, press **"A group of backpackers walks in"**, and watch 6 m
 ## Tech
 
 React 19 + TypeScript + Vite + Tailwind CSS 4. No backend; the whole scenario is a typed event timeline (`src/data/scenario.ts`) played by a small reducer engine (`src/state/engine.tsx`) against a policy knowledge base (`src/data/policies.ts`). Built with Cursor.
+
+## How the production system would work
+
+The demo is a scripted simulation, but the UI is built around the exact data contracts a real agent runtime would emit. One event's journey through that runtime:
+
+```mermaid
+flowchart TD
+    A["📨 Guest / staff event<br/>email · WhatsApp · Booking.com · housekeeping"] --> B["Webhook → ingestion<br/>(normalized event envelope)"]
+    B --> Q["📬 Event queue"]
+    Q --> O["Orchestrator<br/>routes to the right teammate"]
+    O --> T["🤖 Teammate LLM call<br/>scoped instructions ·<br/>guest content fenced as data"]
+    PMS["🏨 PMS / booking system"] -- "read-only tool calls<br/>(find booking, room status)" --> T
+    KB["📚 Policy knowledge base<br/>(vector index)"] -- "retrieval: governing<br/>policy sections" --> T
+    T --> P["📋 Structured proposal<br/>reasoning + citations"]
+    P --> D{"Guest-facing?"}
+    D -- "no · internal & reversible" --> X["⚡ Auto-execute"]
+    D -- "yes" --> AQ["🙋 Approval queue"]
+    AQ --> H["👤 Human:<br/>approve / edit / reject"]
+    H -- "approved or edited" --> X
+    H -- "rejected" --> R["❌ No action<br/>(logged as eval data)"]
+    X --> W["✉️ Write API calls<br/>send email/WhatsApp · update PMS · raise ticket"]
+    L[("📜 Immutable audit log")]
+    B -.-> L
+    T -.-> L
+    P -.-> L
+    H -.-> L
+    W -.-> L
+
+    style T fill:#ede9fe,stroke:#8b5cf6
+    style AQ fill:#fef3c7,stroke:#f59e0b
+    style H fill:#fef3c7,stroke:#f59e0b
+    style L fill:#f5f5f4,stroke:#78716c
+    style W fill:#d1fae5,stroke:#10b981
+    style X fill:#d1fae5,stroke:#10b981
+```
+
+Key properties: the model never touches write APIs directly (approval sits between proposal and execution); every handoff is structured JSON, so it's typed, testable and loggable; and every stage appends to the audit log.
