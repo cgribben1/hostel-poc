@@ -69,7 +69,7 @@ export interface ActionSpec {
   /** Label used once the action completes, e.g. "Email sent" */
   completionLabel: string
   /** Category counted in the welcome-back summary */
-  category: 'email' | 'whatsapp' | 'maintenance' | 'room' | 'booking' | 'event' | 'compensation'
+  category: 'email' | 'whatsapp' | 'maintenance' | 'room' | 'event' | 'compensation'
 }
 
 export type ActionStatus = 'suggested' | 'approved' | 'edited' | 'completed' | 'rejected'

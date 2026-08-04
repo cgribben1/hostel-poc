@@ -242,36 +242,6 @@ export const SCENARIO: ScenarioStep[] = [
   },
   { at: 48, type: 'status', teammate: 'traveller', status: null },
 
-  // ── Event 4: Booking.com reservation ─────────────────────────────
-  {
-    at: 51,
-    type: 'incoming',
-    event: {
-      id: 'ev-booking',
-      channel: 'booking',
-      from: 'Booking.com',
-      preview: 'New reservation — Tom H., 2 nights, 6-bed dorm, arrives tomorrow',
-    },
-  },
-  { at: 52, type: 'status', teammate: 'stay', status: 'Ingesting Booking.com reservation' },
-  {
-    at: 56,
-    type: 'action',
-    action: {
-      id: 'act-booking',
-      teammate: 'stay',
-      title: 'Reservation ingested — Tom H. allocated bed 4, Room 210',
-      summary: 'Matched to the 6-bed dorm with the lowest occupancy. No conflicts for either night.',
-      reasoning:
-        'OTA reservations are allocated automatically to the matching room type with the lowest occupancy. Room 210 (6-bed mixed dorm) has 3 of 6 beds free for both nights, so no conflict and no guest contact needed — this is an internal action.',
-      citations: [{ docId: 'room-allocation', ref: '§2.2' }],
-      requiresApproval: false,
-      completionLabel: 'Allocated · PMS updated',
-      category: 'booking',
-    },
-  },
-  { at: 57, type: 'status', teammate: 'stay', status: null },
-
   // ── Compensation recommendation ──────────────────────────────────
   { at: 60, type: 'status', teammate: 'traveller', status: 'Reviewing service recovery for the room move' },
   {
