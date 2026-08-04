@@ -2,8 +2,6 @@
 
 **The invisible AI teammate for modern hostels**. Four specialised AI teammates absorb front-desk admin (email, WhatsApp, room moves, maintenance) while staff are with guests. Nothing guest-facing sends without human approval, every recommendation cites the hostel's own policies with clickable evidence, and everything lands in an immutable audit trail.
 
-**Run it:** `npm install && npm run dev` — press start and 6 minutes of hostel chaos play out in 90 seconds ("Finish check-in now ⏩" skips to the *Welcome back* moment).
-
 ## The note
 
 **Company & problem.** Generator Hostels — a real, design-led European hostel group. Hostels sell *atmosphere*, but the staff who create it spend shifts context-switching between email, WhatsApp, OTA extranets, housekeeping and the PMS; every interruption is stolen hospitality. This attacks the core value driver (experience → reviews → direct bookings), not a back-office cost line. The wedge isn't "AI answers your email" — it's *"staff get their attention back, and you stay in control"*: specialised teammates over one chatbot, approval gates on anything guest-facing, policy citations with inspectable evidence, an immutable audit log.
