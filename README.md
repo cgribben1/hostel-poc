@@ -1,6 +1,6 @@
 # ⛺ Basecamp AI
 
-**The invisible AI teammate for modern hostels** — built for the Accenture FDE take-home. Four specialised AI teammates absorb front-desk admin (email, WhatsApp, room moves, maintenance) while staff are with guests. Nothing guest-facing sends without human approval, every recommendation cites the hostel's own policies with clickable evidence, and everything lands in an immutable audit trail.
+**The invisible AI teammate for modern hostels**. Four specialised AI teammates absorb front-desk admin (email, WhatsApp, room moves, maintenance) while staff are with guests. Nothing guest-facing sends without human approval, every recommendation cites the hostel's own policies with clickable evidence, and everything lands in an immutable audit trail.
 
 **Run it:** `npm install && npm run dev` — press start and 6 minutes of hostel chaos play out in 90 seconds ("Finish check-in now ⏩" skips to the *Welcome back* moment).
 
@@ -10,7 +10,7 @@
 
 **Assumptions.** A scripted simulation beats a live LLM for the first-room demo — deterministic, and it shows the operator experience, which *is* the product (the UI already matches the data contracts a real agent runtime would emit). Policies exist in written form and can be indexed for retrieval. Staff will accept a calm approval queue; they won't accept an AI that free-sends to guests. Deterministic work (e.g. OTA bed allocation) stays in plain rules — LLMs are only used where judgment or language is involved. Integrations (Booking.com, WhatsApp Business, Cloudbeds/Mews) are API-feasible; the real constraint is contracts, not tech.
 
-**First 15 minutes, I'd ask:** ① Walk me through yesterday's evening shift — what interrupted reception most, and which interruptions actually needed a human? ② Which desk systems have APIs you already use? ③ Where do your policies live today, and how often do staff improvise instead? ④ What's your bar for letting an AI *send* to a guest — and what would 30 days of drafts-only need to show to loosen it? ⑤ When a guest complains, how long does reconstructing "what happened" take today?
+**Questions to ask client:** ① Walk me through yesterday's evening shift — what interrupted reception most, and which interruptions actually needed a human? ② Which desk systems have APIs you already use? ③ Where do your policies live today, and how often do staff improvise instead? ④ What's your bar for letting an AI *send* to a guest — and what would 30 days of drafts-only need to show to loosen it? ⑤ When a guest complains, how long does reconstructing "what happened" take today?
 
 ## Production architecture
 
