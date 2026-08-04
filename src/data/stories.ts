@@ -107,20 +107,6 @@ export function buildStories(feed: FeedItem[], actions: ActionState[]): StoryNot
     })
   }
 
-  // ── Tom H. — new OTA booking ─────────────────────────────────────
-  if (act('act-booking')) {
-    notes.push({
-      id: 'story-tom',
-      emoji: '🧳',
-      headline: 'Tom H. — arrives tomorrow',
-      bullets: [
-        { text: 'Booking.com · 2 nights', tone: 'done' },
-        { text: 'Bed 4, Room 210 allocated', tone: 'done' },
-      ],
-      until: 'when he checks out',
-    })
-  }
-
   // ── Maya — early bag drop ────────────────────────────────────────
   if (seen('ev-email-faq')) {
     const reply = resolutionOf(act('act-faq-email'))

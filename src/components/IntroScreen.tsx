@@ -39,8 +39,8 @@ export function IntroScreen() {
           <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
             It's <strong>21:26</strong> at Generator Barcelona. Sarah is about to check in a big
             group of backpackers (~6 minutes at the desk, compressed to 90 seconds here). While
-            she's busy: a delayed-flight email, a broken shower, three pub-crawl WhatsApps, a new
-            Booking.com reservation — and rain rolling in at 22:00.
+            she's busy: a delayed-flight email, a broken shower, three pub-crawl WhatsApps — and
+            rain rolling in at 22:00.
           </p>
         </div>
 

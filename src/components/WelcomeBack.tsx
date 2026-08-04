@@ -14,7 +14,6 @@ export function WelcomeBack() {
   )
   const maintenance = count((a) => a.spec.category === 'maintenance')
   const roomMoves = count((a) => a.spec.category === 'room')
-  const bookings = count((a) => a.spec.category === 'booking')
   const awaiting = count((a) => a.status === 'suggested')
 
   const lines = [
@@ -23,7 +22,6 @@ export function WelcomeBack() {
       `${whatsappPrepared} WhatsApp messages prepared (pub crawl moved indoors 🌧)`,
     roomMoves > 0 && `Room move prepared for tonight's late arrivals`,
     maintenance > 0 && `Maintenance job raised · plumber notified`,
-    bookings > 0 && `New Booking.com reservation ingested & allocated`,
   ].filter(Boolean) as string[]
 
   return (
