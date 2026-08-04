@@ -47,4 +47,4 @@ flowchart TD
 
 The model never touches write APIs directly; every handoff is structured JSON; every step appends to the audit log.
 
-*React 19 · TypeScript · Vite · Tailwind 4 · no backend — the scenario is a typed event timeline (`src/data/scenario.ts`) played by a small reducer engine (`src/state/engine.tsx`). Built with Cursor.*
+*React 19 · TypeScript · Vite · Tailwind 4 · no backend — the scenario is a typed event timeline (`src/data/scenario.ts`) played by a small reducer engine (`src/state/engine.tsx`).*
